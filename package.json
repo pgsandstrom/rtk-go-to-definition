@@ -1,7 +1,7 @@
 {
   "name": "rtk-query-navigation",
   "displayName": "RTK Query Navigation",
-  "version": "1.1.2",
+  "version": "2.0.0",
   "description": "Improved go to definition in RTK Query",
   "categories": [
     "Other",

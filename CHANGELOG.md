@@ -4,6 +4,11 @@ All notable changes to the "RTK Query Navigation" extension will be documented i
 
 ## Unreleased changes
 
+## 2.0.0
+
+- Add support for typescript 7
+- Add support for "peek definition" to go from endpoint definition to hook usage
+
 ## 1.1.2
 
 - Last version didnt include fix
