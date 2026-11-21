@@ -40,20 +40,20 @@
     "my-plugin": "file:./my-plugin/my-plugin-0.0.2.tgz"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.89.0",
+    "@oxlint/plugins": "1.94.0",
     "@types/mocha": "10.0.10",
-    "@types/node": "22.19.0",
+    "@types/node": "24.19.2",
     "@types/vscode": "1.105.0",
-    "@vscode/test-cli": "0.0.12",
+    "@vscode/test-cli": "0.0.15",
     "@vscode/test-electron": "2.5.2",
     "@vscode/vsce": "3.6.2",
     "eslint-plugin-no-only-tests": "3.4.0",
     "husky": "9.1.7",
-    "lint-staged": "16.2.6",
-    "oxfmt": "0.74.0",
-    "oxlint": "1.89.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "ts-loader": "9.5.4",
+    "lint-staged": "17.6.1",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
+    "oxlint-tsgolint": "7.0.2007",
+    "ts-loader": "9.6.2",
     "typescript": "6.0.3"
   },
   "lint-staged": {
