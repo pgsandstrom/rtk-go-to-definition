@@ -50,6 +50,8 @@ async function referencesAt(file: string, needle: string): Promise<string[]> {
 const C = 'src/components'
 const API = 'src/api'
 
+// For each endpoint key: the exact references expected. Besides the key itself (TypeScript's own
+// result), only hook *calls* may show up: no imports, re-exports or the hook destructuring.
 const cases: [file: string, key: string, usages: [file: string, needle: string][]][] = [
   [`${API}/postsApi.ts`, 'deletePost:', [[`${C}/01-HappyPath.tsx`, 'useDeletePostMutation()']]],
   [
@@ -58,6 +60,12 @@ const cases: [file: string, key: string, usages: [file: string, needle: string][
     [
       [`${C}/01-HappyPath.tsx`, 'useGetPostsQuery()'],
       [`${C}/01-HappyPath.tsx`, 'useLazyGetPostsQuery()'],
+      // import { useGetPostsQuery as usePosts }: the alias is followed
+      [`${C}/02-ImportStyles.tsx`, 'usePosts()'],
+      // the hook called through the api object
+      [`${C}/04-KnownLimitations.tsx`, 'postsApi.useGetPostsQuery()'],
+      // TypeScript's own result for the key (we don't touch it)
+      [`${C}/04-KnownLimitations.tsx`, 'postsApi.endpoints.getPosts.useQuery()'],
     ],
   ],
   [
@@ -77,10 +85,11 @@ suite('References on RTK Query endpoints', () => {
   for (const [file, key, usages] of cases) {
     test(`${path.basename(file)}: ${key}`, async () => {
       const refs = await referencesAt(file, key)
+      const expected = [await locate(file, key)]
       for (const [usageFile, needle] of usages) {
-        const expected = await locate(usageFile, needle)
-        assert.ok(refs.includes(expected), `missing ${expected} in:\n  ${refs.join('\n  ')}`)
+        expected.push(await locate(usageFile, needle))
       }
+      assert.deepStrictEqual([...refs].sort(), expected.sort())
     }).timeout(90_000)
   }
 

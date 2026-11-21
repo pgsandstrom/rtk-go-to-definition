@@ -71,10 +71,16 @@ See `../rtk-query-playground/src/components/04-KnownLimitations.tsx`.
 
 ## Peek references on endpoints (`src/references.ts`)
 
-Done: References on an endpoint key (e.g. `deletePost:`) lists every usage of its generated hooks.
+Done: References on an endpoint key (e.g. `deletePost:`) lists every **call** of its generated hooks,
+including through renamed imports (`useFooQuery as useFoo`) and the api object (`api.useFooQuery()`).
+On purpose, imports, re-exports and the `export const { … } = api` destructuring are left out.
+
+TypeScript's own results for the key are shown as they are, and we can't filter them: the key itself,
+and property accesses like `api.endpoints.deletePost.useMutation()` / `.initiate()`.
+
 Follow-ups:
 
-- [ ] Usages that don't go through a generated hook aren't found: `api.endpoints.deletePost.useMutation()`,
-      `.initiate()`, `.select()`, `.matchFulfilled`, etc.
+- [ ] A hook passed around without being called (`const hook = useFooQuery`) is dropped by the
+      "calls only" filter. Probably fine.
 - [ ] Cost: one workspace symbol search + one reference search per generated hook (two for queries).
       Fine so far; check on a large project.

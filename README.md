@@ -6,7 +6,7 @@ The extension loads a typescript server plugin that actually patches the "go to 
 
 The logic is quite simple: When "go to definition" is launched, check if target is a function that matches RKT naming. Then after the target is resolved, search the target file for a function without the `use(lazy)` and `Query/Mutation` part.
 
-It also works the other way around: run "Find All References" or "Peek References" on an endpoint in your API definition (e.g. `deletePost: builder.mutation(...)`) and you get every usage of its generated hooks (`useDeletePostMutation`, `useLazyGetPostsQuery`, ...). Normally TypeScript only finds the endpoint itself.
+It also works the other way around: run "Find All References" or "Peek References" on an endpoint in your API definition (e.g. `deletePost: builder.mutation(...)`) and you get every place its generated hooks (`useDeletePostMutation`, `useLazyGetPostsQuery`, ...) are called. Imports and exports are left out, so you only see the actual usages. Normally TypeScript only finds the endpoint itself.
 
 Both features work with TypeScript 7 as well. See [TODO.md](TODO.md) for the current state of TypeScript 7 support.
 
