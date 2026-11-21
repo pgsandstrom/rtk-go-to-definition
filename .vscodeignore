@@ -5,6 +5,8 @@ src/**
 /test/**
 out/test/**
 .gitignore
+.env.local
+release.sh
 TODO.md
 .oxfmtrc.json
 oxlint.config.mts
