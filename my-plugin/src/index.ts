@@ -91,6 +91,7 @@ function init(modules: { typescript: typeof import('typescript/lib/tsserverlibra
 function createLanguageServiceProxy(oldLanguageService: ts.LanguageService) {
   const proxy: ts.LanguageService = Object.create(null)
   for (const k of Object.keys(oldLanguageService) as (keyof ts.LanguageService)[]) {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- re-bound with .apply() below
     const orig = oldLanguageService[k]
     // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     proxy[k] = (...args: any[]) => (orig as any).apply(oldLanguageService, args)

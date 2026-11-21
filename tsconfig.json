@@ -4,6 +4,8 @@
     "target": "ES2022",
     "outDir": "out",
     "lib": ["ES2022"],
+    // TS 6+ no longer includes every @types package by default
+    "types": ["node", "mocha"],
     "sourceMap": true,
     "rootDir": "src",
     "strict": true

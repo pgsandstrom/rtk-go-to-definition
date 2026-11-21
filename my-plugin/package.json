@@ -4,7 +4,7 @@
   "license": "MIT",
   "main": "./out",
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "scripts": {
     "build": "tsc && npm pack",
@@ -12,8 +12,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/node": "22.19.1",
-    "tsx": "4.20.6",
-    "typescript": "5.9.3"
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15"
+  },
+  "allowScripts": {
+    "esbuild": false
   }
 }
