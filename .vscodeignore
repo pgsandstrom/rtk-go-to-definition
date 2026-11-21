@@ -5,6 +5,7 @@ src/**
 /test/**
 out/test/**
 .gitignore
+TODO.md
 prettier.config.js
 **/tsconfig.json
 **/eslint.config.mjs

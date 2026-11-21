@@ -1,6 +1,8 @@
 import { firstWholeWordIndex } from 'my-plugin/out/util'
 import * as vscode from 'vscode'
 
+import { RtkReferenceProvider } from './references'
+
 // Engine-independent version of the tsserver plugin in my-plugin/.
 //
 // The tsserver plugin only works with the JavaScript TypeScript server (TS <= 6). TypeScript 7
@@ -23,6 +25,7 @@ const SELECTOR: vscode.DocumentSelector = [
 export function activate(ctx: vscode.ExtensionContext) {
   ctx.subscriptions.push(
     vscode.languages.registerDefinitionProvider(SELECTOR, new RtkDefinitionProvider()),
+    vscode.languages.registerReferenceProvider(SELECTOR, new RtkReferenceProvider()),
   )
 }
 
