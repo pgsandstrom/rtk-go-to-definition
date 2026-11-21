@@ -3,7 +3,7 @@
 export function firstWholeWordIndex(rawFileContent: string, word: string): number {
   const fileContent = maskStringsAndComments(rawFileContent)
   // word boundary for TS identifiers (letters/digits/_/$), not using \b (bad with _/$)
-  const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const esc = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
   // Prefix guard: (?:^|[\\s,{])
   //   - `^`          => start of line (multiline)
@@ -19,7 +19,7 @@ export function firstWholeWordIndex(rawFileContent: string, word: string): numbe
   //
   // Whitespace and colon: \\s*:
   //   - Real code often has spaces before the colon.
-  const rx = new RegExp(`(?:^|[\\s,{])(${esc})(?:\\s*[?!])?\\s*:`, 'm')
+  const rx = new RegExp(`(?:^|[\\s,{])(${esc})(?:\\s*[?!])?\\s*:`, "m")
 
   const m = rx.exec(fileContent)
   if (!m) {
@@ -34,12 +34,12 @@ export function firstWholeWordIndex(rawFileContent: string, word: string): numbe
  */
 function maskStringsAndComments(src: string): string {
   const n = src.length
-  const out = src.split('')
+  const out = src.split("")
   let i = 0
 
   const spaceRange = (s: number, e: number) => {
     for (let k = s; k < e && k < n; k++) {
-      out[k] = ' '
+      out[k] = " "
     }
   }
 
@@ -51,7 +51,7 @@ function maskStringsAndComments(src: string): string {
     i++
     while (i < n) {
       const c = src[i]
-      if (c === '\\') {
+      if (c === "\\") {
         skipEscapes()
         continue
       }
@@ -65,14 +65,14 @@ function maskStringsAndComments(src: string): string {
 
   const skipLineComment = () => {
     i += 2
-    while (i < n && src[i] !== '\n') {
+    while (i < n && src[i] !== "\n") {
       i++
     }
   }
 
   const skipBlockComment = () => {
     i += 2
-    while (i < n && !(src[i] === '*' && src[i + 1] === '/')) {
+    while (i < n && !(src[i] === "*" && src[i + 1] === "/")) {
       i++
     }
     i = Math.min(n, i + 2)
@@ -82,11 +82,11 @@ function maskStringsAndComments(src: string): string {
     i++ // past opening /
     while (i < n) {
       const c = src[i]
-      if (c === '\\') {
+      if (c === "\\") {
         skipEscapes()
         continue
       }
-      if (c === '/') {
+      if (c === "/") {
         i++ // past closing /
         // skip flags (g, i, m, etc.)
         while (i < n && /[a-z]/i.test(src[i])) {
@@ -94,7 +94,7 @@ function maskStringsAndComments(src: string): string {
         }
         break
       }
-      if (c === '\n') {
+      if (c === "\n") {
         break
       } // invalid regex
       i++
@@ -105,21 +105,21 @@ function maskStringsAndComments(src: string): string {
     i++ // past initial backtick
     while (i < n) {
       const c = src[i]
-      if (c === '\\') {
+      if (c === "\\") {
         skipEscapes()
         continue
       }
-      if (c === '`') {
+      if (c === "`") {
         i++
         break
       } // end of this template
-      if (c === '$' && src[i + 1] === '{') {
+      if (c === "$" && src[i + 1] === "{") {
         // enter expression; balance braces while skipping nested literals/comments
         i += 2
         let depth = 1
         while (i < n && depth > 0) {
           const d = src[i]
-          if (d === '\\') {
+          if (d === "\\") {
             skipEscapes()
             continue
           }
@@ -131,24 +131,24 @@ function maskStringsAndComments(src: string): string {
             skipQuoted('"')
             continue
           }
-          if (d === '/' && src[i + 1] === '/') {
+          if (d === "/" && src[i + 1] === "/") {
             skipLineComment()
             continue
           }
-          if (d === '/' && src[i + 1] === '*') {
+          if (d === "/" && src[i + 1] === "*") {
             skipBlockComment()
             continue
           }
-          if (d === '`') {
+          if (d === "`") {
             skipTemplate()
             continue
           } // nested template in expression
-          if (d === '{') {
+          if (d === "{") {
             depth++
             i++
             continue
           }
-          if (d === '}') {
+          if (d === "}") {
             depth--
             i++
             continue
@@ -167,17 +167,17 @@ function maskStringsAndComments(src: string): string {
 
     // Check for regex before checking for comments
     // Regex can appear after: =, (, [, {, :, ;, !, &, |, ?, +, -, *, /, %, ,, return, throw, etc.
-    if (c === '/') {
+    if (c === "/") {
       const prevNonWs = i - 1
       let j = prevNonWs
       while (j >= 0 && /\s/.test(src[j])) {
         j--
       }
 
-      const prevChar = j >= 0 ? src[j] : ''
+      const prevChar = j >= 0 ? src[j] : ""
       const isRegexContext = j < 0 || /[=([{:;!&|?+\-*/%,]/.test(prevChar)
 
-      if (isRegexContext && c2 !== '/' && c2 !== '*') {
+      if (isRegexContext && c2 !== "/" && c2 !== "*") {
         const start = i
         skipRegex()
         spaceRange(start, i)
@@ -186,7 +186,7 @@ function maskStringsAndComments(src: string): string {
     }
 
     // // line comment
-    if (c === '/' && c2 === '/') {
+    if (c === "/" && c2 === "/") {
       const start = i
       skipLineComment()
       spaceRange(start, i)
@@ -194,7 +194,7 @@ function maskStringsAndComments(src: string): string {
     }
 
     // /* block comment */
-    if (c === '/' && c2 === '*') {
+    if (c === "/" && c2 === "*") {
       const start = i
       skipBlockComment()
       spaceRange(start, i)
@@ -218,7 +218,7 @@ function maskStringsAndComments(src: string): string {
     }
 
     // `template`
-    if (c === '`') {
+    if (c === "`") {
       const start = i
       skipTemplate()
       spaceRange(start, i)
@@ -228,5 +228,5 @@ function maskStringsAndComments(src: string): string {
     i++
   }
 
-  return out.join('')
+  return out.join("")
 }

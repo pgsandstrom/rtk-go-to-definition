@@ -1,57 +1,33 @@
 {
   "name": "rtk-query-navigation",
   "displayName": "RTK Query Navigation",
-  "description": "Improved go to definition in RTK Query",
   "version": "1.1.2",
-  "publisher": "codeandstuff",
-  "license": "MIT",
-  "icon": "logo/logo.png",
-  "engines": {
-    "vscode": "^1.105.0"
-  },
+  "description": "Improved go to definition in RTK Query",
   "categories": [
-    "Programming Languages",
-    "Other"
+    "Other",
+    "Programming Languages"
   ],
   "keywords": [
     "RTK",
     "RTK Query",
     "go to definition"
   ],
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/pgsandstrom/rtk-go-to-definition"
   },
-  "activationEvents": [
-    "onLanguage:typescript",
-    "onLanguage:typescriptreact"
-  ],
+  "publisher": "codeandstuff",
   "main": "./out/extension.js",
-  "contributes": {
-    "typescriptServerPlugins": [
-      {
-        "name": "my-plugin",
-        "enableForWorkspaceTypeScriptVersions": true
-      }
-    ]
-  },
-  "lint-staged": {
-    "*.{json,md,css,scss}": [
-      "prettier --write"
-    ],
-    "*.{ts,tsx}": [
-      "node ./node_modules/eslint/bin/eslint.js --fix --no-warn-ignored",
-      "prettier --write"
-    ]
-  },
   "scripts": {
-    "compile-and-load-plugin": "npm run compile && rm package-lock.json && rm -rf node_modules/my-plugin && npm install --force",
     "compile": "npm run build --prefix my-plugin && tsc -p ./",
-    "format": "prettier --write \"{,!(.vscode-test|out|node_modules)/**/}!(package-lock).{json,md,js,jsx,ts,tsx,css,scss}\"",
-    "lint": "eslint --ext .ts --ext .tsx --fix src my-plugin/src",
+    "compile-and-load-plugin": "npm run compile && rm package-lock.json && rm -rf node_modules/my-plugin && npm install --force",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
     "package": "vsce package",
     "pre-commit": "lint-staged",
-    "pre-push": "npm run lint && npm run typecheck && npm run test",
+    "pre-push": "npm run lint && npm run typecheck && npm run test && npm run format:check",
     "prepare": "husky",
     "test": "npm run test --prefix my-plugin",
     "test:vscode": "tsc -p ./ && DONT_PROMPT_WSL_INSTALL=1 vscode-test",
@@ -64,23 +40,46 @@
     "my-plugin": "file:./my-plugin/my-plugin-0.0.2.tgz"
   },
   "devDependencies": {
+    "@oxlint/plugins": "1.89.0",
     "@types/mocha": "10.0.10",
     "@types/node": "22.19.0",
     "@types/vscode": "1.105.0",
-    "@typescript-eslint/eslint-plugin": "8.73.0",
-    "@typescript-eslint/parser": "8.73.0",
     "@vscode/test-cli": "0.0.12",
     "@vscode/test-electron": "2.5.2",
     "@vscode/vsce": "3.6.2",
-    "eslint": "9.36.0",
-    "eslint-plugin-no-only-tests": "3.3.0",
-    "eslint-plugin-simple-import-sort": "12.1.1",
+    "eslint-plugin-no-only-tests": "3.4.0",
     "husky": "9.1.7",
     "lint-staged": "16.2.6",
-    "prettier": "3.6.2",
+    "oxfmt": "0.74.0",
+    "oxlint": "1.89.0",
+    "oxlint-tsgolint": "7.0.2005",
     "ts-loader": "9.5.4",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.73.0"
+    "typescript": "6.0.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+      "oxlint --fix --no-error-on-unmatched-pattern",
+      "oxfmt --no-error-on-unmatched-pattern"
+    ],
+    "!(*.{js,jsx,ts,tsx,mjs,cjs,mts,cts})": [
+      "oxfmt --no-error-on-unmatched-pattern"
+    ]
+  },
+  "contributes": {
+    "typescriptServerPlugins": [
+      {
+        "name": "my-plugin",
+        "enableForWorkspaceTypeScriptVersions": true
+      }
+    ]
+  },
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "icon": "logo/logo.png",
+  "engines": {
+    "vscode": "^1.105.0"
   },
   "allowScripts": {
     "@vscode/vsce-sign": true,

@@ -1,7 +1,7 @@
-import { firstWholeWordIndex } from 'my-plugin/out/util'
-import * as vscode from 'vscode'
+import { firstWholeWordIndex } from "my-plugin/out/util"
+import * as vscode from "vscode"
 
-import { RtkReferenceProvider } from './references'
+import { RtkReferenceProvider } from "./references"
 
 // Engine-independent version of the tsserver plugin in my-plugin/.
 //
@@ -18,8 +18,8 @@ const HOOK_PATTERN = /^(useLazy|use)(.+?)(Query|Mutation)$/
 const IDENTIFIER = /[A-Za-z_$][A-Za-z0-9_$]*/
 
 const SELECTOR: vscode.DocumentSelector = [
-  { language: 'typescript' },
-  { language: 'typescriptreact' },
+  { language: "typescript" },
+  { language: "typescriptreact" },
 ]
 
 export function activate(ctx: vscode.ExtensionContext) {
@@ -56,7 +56,7 @@ class RtkDefinitionProvider implements vscode.DefinitionProvider {
     try {
       normalResult = await vscode.commands.executeCommand<
         (vscode.Location | vscode.LocationLink)[] | undefined
-      >('vscode.executeDefinitionProvider', document.uri, position)
+      >("vscode.executeDefinitionProvider", document.uri, position)
     } finally {
       this.inFlight.delete(key)
     }
@@ -67,7 +67,7 @@ class RtkDefinitionProvider implements vscode.DefinitionProvider {
     }
 
     // Same as the tsserver plugin: search the file the hook itself is defined in.
-    const targetUri = 'targetUri' in first ? first.targetUri : first.uri
+    const targetUri = "targetUri" in first ? first.targetUri : first.uri
     const target = await vscode.workspace.openTextDocument(targetUri)
     const index = firstWholeWordIndex(target.getText(), hook.endpoint)
     if (index < 0) {

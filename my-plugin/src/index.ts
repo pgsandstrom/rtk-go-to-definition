@@ -1,8 +1,8 @@
-import type ts from 'typescript/lib/tsserverlibrary'
+import type ts from "typescript/lib/tsserverlibrary"
 
-import { firstWholeWordIndex } from './util'
+import { firstWholeWordIndex } from "./util"
 
-function init(modules: { typescript: typeof import('typescript/lib/tsserverlibrary') }) {
+function init(modules: { typescript: typeof import("typescript/lib/tsserverlibrary") }) {
   const ts = modules.typescript
 
   function create(info: ts.server.PluginCreateInfo): ts.LanguageService {
@@ -64,7 +64,7 @@ function init(modules: { typescript: typeof import('typescript/lib/tsserverlibra
         kind: ts.ScriptElementKind.functionElement,
         name: base,
         containerKind: ts.ScriptElementKind.unknown,
-        containerName: '',
+        containerName: "",
       }
 
       return {
@@ -91,9 +91,8 @@ function init(modules: { typescript: typeof import('typescript/lib/tsserverlibra
 function createLanguageServiceProxy(oldLanguageService: ts.LanguageService) {
   const proxy: ts.LanguageService = Object.create(null)
   for (const k of Object.keys(oldLanguageService) as (keyof ts.LanguageService)[]) {
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- re-bound with .apply() below
     const orig = oldLanguageService[k]
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+    // oxlint-disable-next-line typescript/no-unsafe-call
     proxy[k] = (...args: any[]) => (orig as any).apply(oldLanguageService, args)
   }
   return proxy
@@ -102,7 +101,7 @@ function createLanguageServiceProxy(oldLanguageService: ts.LanguageService) {
 function findTokenAt(
   sf: ts.SourceFile,
   pos: number,
-  ts: typeof import('typescript/lib/tsserverlibrary'),
+  ts: typeof import("typescript/lib/tsserverlibrary"),
 ): ts.Node | undefined {
   let out: ts.Node | undefined
   function walk(n: ts.Node) {
@@ -118,7 +117,7 @@ function findTokenAt(
 // If cursor is on foo in foo(...), return that Identifier node
 function getCallIdentifier(
   node: ts.Node | undefined,
-  ts: typeof import('typescript/lib/tsserverlibrary'),
+  ts: typeof import("typescript/lib/tsserverlibrary"),
 ): ts.Identifier | undefined {
   if (!node) {
     return

@@ -10,5 +10,5 @@
     "rootDir": "src",
     "strict": true
   },
-  "exclude": ["my-plugin", "node_modules", "out"]
+  "include": ["src"]
 }

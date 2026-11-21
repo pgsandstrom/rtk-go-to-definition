@@ -6,9 +6,11 @@ src/**
 out/test/**
 .gitignore
 TODO.md
-prettier.config.js
+.oxfmtrc.json
+oxlint.config.mts
+oxlint/**
 **/tsconfig.json
-**/eslint.config.mjs
+
 **/*.map
 **/*.ts
 **/.vscode-test.*

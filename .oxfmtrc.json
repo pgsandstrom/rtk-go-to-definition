@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": false,
+  "sortPackageJson": { "sortScripts": true },
+  "ignorePatterns": ["out", "my-plugin/out", ".vscode-test", "package-lock.json", "CHANGELOG.md"],
+  "sortImports": true
+}

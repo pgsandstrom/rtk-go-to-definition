@@ -3,9 +3,6 @@
   "version": "0.0.2",
   "license": "MIT",
   "main": "./out",
-  "devDependencies": {
-    "typescript": "6.0.3"
-  },
   "scripts": {
     "build": "tsc && npm pack",
     "test": "node --test --import tsx \"src/**/*.test.ts\"",
@@ -14,6 +11,9 @@
   "dependencies": {
     "@types/node": "24.19.2",
     "tsx": "4.23.15"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
   },
   "allowScripts": {
     "esbuild": false
